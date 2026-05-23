@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Yashii ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9ece, #ff6b9d);
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .bg-floating { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .fg-floating { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+
+    .hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; position: relative; z-index: 2; }
+    .hero h1 { font-family: 'Dancing Script', cursive; font-size: 4.8rem; text-shadow: 0 0 25px rgba(255,255,255,0.9); }
+
+    section { padding: 80px 20px; position: relative; z-index: 2; }
+
+    .memories, .letter, .gallery, .gift {
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      margin: 30px auto;
+      max-width: 900px;
+      padding: 40px;
+    }
+
+    .btn {
+      background: #fff;
+      color: #ff6b9d;
+      padding: 16px 40px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn:hover { transform: scale(1.1); background: #ffe6f0; }
+
+    .surprise-screen {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(135deg, #ff69b4, #c2185b);
+      z-index: 100;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    #giftBox {
+      font-size: 130px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-floating" id="bgFloating"></div>
+  <div class="fg-floating" id="fgFloating"></div>
+
+  <section class="hero">
+    <div>
+      <h1>wish you a very <br>Happy Birthday Yashii ❤️</h1>
+      <p style="font-size:1.6rem; margin-top:20px;">My sweetest girl, my whole world</p>
+    </div>
+  </section>
+
+  <section class="memories">
+    <h2 style="text-align:center; font-size:2.6rem; margin-bottom:30px;">Our Story 💕</h2>
+    <p style="font-size:1.25rem; line-height:2.1;">
+      We first met on 17th September in the exam hall... we sat on the same seat 😊<br><br>
+      And just 12 days later, on 29th September, you step into my boring life.<br><br>
+      Your cute 5 foot height, your sweet baby-like voice... everything about you is so adorable.
+    </p>
+  </section>
+
+  <section class="letter">
+    <h2 style="text-align:center; font-size:2.6rem;">My inner feelings for you</h2>
+    <p style="font-size:1.3rem; line-height:2.3; margin-top:30px;">
+      Yashii,<br><br>
+      Every moment with you is beautiful. I love your smile, your voice, and your innocence.<br><br>
+      <strong>I love you so so much ❤️</strong>
+    </p>
+  </section>
+
+ 
+  <section class="gift" style="text-align:center;">
+    <h2>Virtual Gift For You 🎁</h2>
+    <button class="btn" onclick="showSurprise()">Open Surprise ❤️</button>
+  </section>
+
+  <!-- Surprise Screen -->
+  <div class="surprise-screen" id="surpriseScreen">
+    <div style="max-width: 700px; margin: 0 auto; text-align: center; padding: 30px 0;">
+
+      <h2 style="margin-bottom: 20px;">Catch Your Gift Baby 🎁</h2>
+      
+      <div id="giftBox" onclick="moveGift()">🎁</div>
+      <p id="instruction" style="margin-top: 15px; font-size: 1.15rem; min-height: 70px;">Tap the gift box to catch it!</p>
+
+      <div id="giftContent" style="display: none; margin-top: 40px;">
+        <h1 style="font-family: 'Dancing Script', cursive; font-size: 3.8rem; margin-bottom: 20px;">Happy Birthday My Love ❤️</h1>
+        <p style="font-size: 1.4rem; line-height: 2.3;">
+          Yashii, you are my little sunshine and my safe place.<br><br>
+          Thank you for filling my life with love and sweetness.<br>
+          I love your innocence, your voice, and everything about you.<br><br>
+          <strong>You deserve the whole world ✨ I love you so much!</strong>
+        </p>
+        <button onclick="closeSurprise()" style="padding: 15px 45px; font-size: 1.3rem; border-radius: 50px; background: #fff; color: #ff1493; border: none; margin-top: 30px;">
+          Close This ❤️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Form Section -->
+  <section style="text-align:center; padding: 70px 20px; background: rgba(255,255,255,0.1);">
+    <h2>Tell Me How You Feel Today...</h2>
+    <p style="margin: 20px 0; font-size: 1.2rem;"></p>
+    <a href="https://forms.gle/1wa237NBe7WUVXQn7" target="_blank">
+      <button class="btn" style="font-size:1.3rem; padding:18px 45px;">Share Your Feelings ❤️</button>
+    </a>
+  </section>
+
+  <script>
+    let tapCount = 0;
+    let isGiftOpened = false;
+
+    const fallingTexts = [
+      'I Love You Yashii', 'Yashii My Love ❤️', 'Love You So Much Baby',
+      'My Cutest Yashii', 'Happy Birthday My Love', 'You Are My World',
+      'Forever Yours Yashii', 'My Sweetheart ❤️', 'Yashii I Miss You',
+      'My Baby Girl', 'Soulmate 💕', 'Only Yours', 'Love You Forever',
+      'My Little Sunshine', 'Yashii You Are Perfect', 'Can\'t Stop Loving You',
+      'My Heart Beats For You', 'Best Thing In My Life', 'My Cute 5 Foot Girl',
+      'Your Voice Is My Favorite', 'Always Be Mine Yashii', 'You Make Me Happy',
+      'My Innocent Love', 'Yashii ❤️ My Everything', 'Love Your Smile',
+      'You Are My Peace', 'Forever With You', 'My Favorite Person',
+      'Yashii I Adore You', 'So Grateful For You', 'My Sweet Baby',
+      'You Complete Me', 'Love Your Silence Too', 'My Darling Yashii',
+      'Happiest With You', 'My Angel', 'Yashii You Are Beautiful',
+      'I Cherish You', 'My One And Only', 'Love You Endlessly',
+      'My Precious Girl', 'You Light Up My Life', 'Always Yours Yashii',
+      'My Cutie Pie', 'Yashii My Queen', 'Love Your Innocence',
+      'You Are My Dream', 'Holding You In My Heart', 'My Forever Love'
+    ];
+
+    // Background Emojis
+    function createBgEmoji() {
+      const container = document.getElementById('bgFloating');
+      const emojis = ['🌹', '❤️', '💖', '🎀', '🌸', '✨', '😘', '💗'];
+      const emoji = document.createElement('div');
+      emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      emoji.style.position = 'fixed';
+      emoji.style.fontSize = '28px';
+      emoji.style.left = Math.random() * 100 + 'vw';
+      emoji.style.top = '-50px';
+      emoji.style.opacity = '0.7';
+      emoji.style.transition = 'all 11s linear';
+      container.appendChild(emoji);
+
+      setTimeout(() => {
+        emoji.style.top = '105vh';
+        emoji.style.transform = `rotate(${Math.random() * 360}deg)`;
+      }, 100);
+
+      setTimeout(() => emoji.remove(), 13000);
+    }
+
+    // Foreground Texts (jaise pehle tha)
+    function createFgText() {
+      const container = document.getElementById('fgFloating');
+      const randomIndex = Math.floor(Math.random() * fallingTexts.length);
+      const text = fallingTexts[randomIndex];
+
+      const el = document.createElement('div');
+      el.textContent = text;
+      el.style.position = 'fixed';
+      el.style.fontSize = '23px';
+      el.style.fontWeight = '600';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.top = '-60px';
+      el.style.opacity = '0.9';
+      el.style.zIndex = '4';
+      el.style.transition = 'all 9s linear';
+      el.style.color = '#fff';
+      container.appendChild(el);
+
+      setTimeout(() => {
+        el.style.top = '105vh';
+        el.style.transform = `rotate(${Math.random() * 45 - 22}deg)`;
+      }, 100);
+
+      setTimeout(() => el.remove(), 11500);
+    }
+
+    function moveGift() {
+      tapCount++;
+      const gift = document.getElementById('giftBox');
+      const x = Math.random() * 220 - 110;
+      const y = Math.random() * 160 - 80;
+      gift.style.transform = `translate(${x}px, ${y}px)`;
+
+      if (tapCount === 15) {
+        document.getElementById('instruction').innerHTML = "Thak gye??<br>Koi baat nahi mera baccha,<br>itni aashani se todi milega<br>pakdo syd haath aa jyee..😊";
+      }
+
+      if (tapCount === 30) {
+        document.getElementById('giftBox').style.display = 'none';
+        document.getElementById('instruction').style.display = 'none';
+        document.getElementById('giftContent').style.display = 'block';
+        isGiftOpened = true;
+      }
+    }
+
+    function showSurprise() {
+      document.getElementById('surpriseScreen').style.display = 'flex';
+      tapCount = 0;
+      isGiftOpened = false;
+      document.getElementById('giftBox').style.display = 'block';
+      document.getElementById('giftBox').style.transform = 'translate(0, 0)';
+      document.getElementById('instruction').style.display = 'block';
+      document.getElementById('instruction').innerHTML = 'Tap the gift box to catch it!';
+      document.getElementById('giftContent').style.display = 'none';
+    }
+
+    function closeSurprise() {
+      document.getElementById('surpriseScreen').style.display = 'none';
+    }
+
+    // Continuous animations (background + foreground)
+    window.onload = function() {
+      setInterval(() => {
+        if (Math.random() > 0.45) createBgEmoji();
+        if (Math.random() > 0.4) createFgText();
+      }, 450);
+    };
+  </script>
+</body>
+</html>
